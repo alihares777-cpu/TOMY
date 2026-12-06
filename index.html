@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-d+SKmD+AlqLaBczMHBRb6IBRkXwoscPbYWe92qqe+70=' 'sha256-W8hF3vK4kTcrVnKJzNwcOvnV1PqvUdH6fzHF5gMuFc8='; script-src-attr 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><!-- EDIT HERE / عدّل هون: prices in USD, nutrition, phone with country code, social handles, headline and slideshow timing. Keep Cat and Dog as the image keys. These JSON settings and CSS can be edited without updating script hashes. --><script type="application/json" id="shop-settings">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-d+SKmD+AlqLaBczMHBRb6IBRkXwoscPbYWe92qqe+70=' 'sha256-Or76LrP2p11Yau+JWWDlC/6oxEFQ3L4Ni+oUNGfS9JA='; script-src-attr 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><!-- EDIT HERE / عدّل هون: prices in USD, nutrition, phone with country code, social handles, headline and slideshow timing. Keep Cat and Dog as the image keys. These JSON settings and CSS can be edited without updating script hashes. --><script type="application/json" id="shop-settings">
 {
   "products": [
     {
@@ -12,11 +12,11 @@
         ],
         [
           "Fat",
-          "13%"
+          "16%"
         ],
         [
           "Fibre",
-          "2.2%"
+          "3%"
         ],
         [
           "Ash",
@@ -24,11 +24,15 @@
         ],
         [
           "Calcium",
-          "1.25%"
+          "1.35%"
         ],
         [
           "Taurine",
           "0.15%"
+        ],
+        [
+          "Net weight",
+          "2.5 kg"
         ]
       ]
     },
@@ -37,20 +41,24 @@
       "price": "9.99",
       "stats": [
         [
-          "Crude protein",
-          "24%"
+          "Protein",
+          "24.15%"
         ],
         [
-          "Crude fat",
-          "13%"
+          "Fat",
+          "13.88%"
         ],
         [
-          "Crude fibre",
+          "Fibre",
           "2.6%"
         ],
         [
-          "Crude ash",
+          "Ash",
           "8%"
+        ],
+        [
+          "Net weight",
+          "2.5 kg"
         ]
       ]
     }
@@ -1239,7 +1247,7 @@ function App() {
     const timer = window.setTimeout(() => setSlide((current) => (current + 1) % slides.length), settings.slideMilliseconds);
     return () => window.clearTimeout(timer);
   }, [slide, playing]);
-  return /* @__PURE__ */ React.createElement(MotionConfig, { reducedMotion: "user" }, /* @__PURE__ */ React.createElement("div", { className: "grain" }), /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("div", { className: wrap + " nav" }, /* @__PURE__ */ React.createElement(Brand, null), /* @__PURE__ */ React.createElement("nav", null, links.map(([t, h]) => /* @__PURE__ */ React.createElement("a", { key: h, href: h }, t))), /* @__PURE__ */ React.createElement("div", { className: "actions" }, /* @__PURE__ */ React.createElement("button", { className: "navbuy", onClick: () => order() }, /* @__PURE__ */ React.createElement(ShoppingBag, { size: 15 }), " Order now"), /* @__PURE__ */ React.createElement("button", { className: "burger", "aria-label": "Open navigation", onClick: () => setMode("menu") }, /* @__PURE__ */ React.createElement(Menu, null))))), /* @__PURE__ */ React.createElement("main", null, /* @__PURE__ */ React.createElement("section", { id: "home", className: "hero" }, slides.map(([image, caption], index) => /* @__PURE__ */ React.createElement("div", { key: image, className: "hero-art image-" + image + (index === slide ? " current" : ""), "aria-hidden": index !== slide }, /* @__PURE__ */ React.createElement("img", { src: artwork[image + ".webp"], alt: caption }))), /* @__PURE__ */ React.createElement("div", { className: wrap + " hero-inner" }, /* @__PURE__ */ React.createElement("div", { className: "copy" }, /* @__PURE__ */ React.createElement("div", { className: "eyebrow" }, /* @__PURE__ */ React.createElement("span", null), " Premium pet food"), /* @__PURE__ */ React.createElement(motion.h1, { initial: { opacity: 0, y: 40 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } }, settings.headline[0], " ", /* @__PURE__ */ React.createElement("span", null, settings.headline[1]), " ", /* @__PURE__ */ React.createElement("span", null, settings.headline[2]))), /* @__PURE__ */ React.createElement("div", { className: "herofoot" }, /* @__PURE__ */ React.createElement("a", { href: "#collection", className: "scroll" }, /* @__PURE__ */ React.createElement(ArrowDown, { size: 15 }), " Scroll to explore"), /* @__PURE__ */ React.createElement("div", { className: "gallery" }, /* @__PURE__ */ React.createElement("span", { "aria-live": playing ? "off" : "polite" }, slides[slide][1]))))), /* @__PURE__ */ React.createElement("section", { id: "collection", className: wrap + " section" }, /* @__PURE__ */ React.createElement("div", { className: "label" }, "The collection"), /* @__PURE__ */ React.createElement("div", { className: "heading" }, /* @__PURE__ */ React.createElement("h2", null, "Choose their ", /* @__PURE__ */ React.createElement("em", null, "recipe.")), /* @__PURE__ */ React.createElement("p", null, settings.collectionIntro)), /* @__PURE__ */ React.createElement("div", { className: "cards" }, recipes.map((p, i) => /* @__PURE__ */ React.createElement(motion.article, { key: p.pet, initial: { opacity: 0, y: 35 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { delay: i * 0.15, duration: 0.7 } }, /* @__PURE__ */ React.createElement("button", { className: "photo", "aria-label": "View " + p.pet + " food details", onClick: () => {
+  return /* @__PURE__ */ React.createElement(MotionConfig, { reducedMotion: "user" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("div", { className: wrap + " nav" }, /* @__PURE__ */ React.createElement(Brand, null), /* @__PURE__ */ React.createElement("nav", null, links.map(([t, h]) => /* @__PURE__ */ React.createElement("a", { key: h, href: h }, t))), /* @__PURE__ */ React.createElement("div", { className: "actions" }, /* @__PURE__ */ React.createElement("button", { className: "navbuy", onClick: () => order() }, /* @__PURE__ */ React.createElement(ShoppingBag, { size: 15 }), " Order now"), /* @__PURE__ */ React.createElement("button", { className: "burger", "aria-label": "Open navigation", onClick: () => setMode("menu") }, /* @__PURE__ */ React.createElement(Menu, null))))), /* @__PURE__ */ React.createElement("main", null, /* @__PURE__ */ React.createElement("section", { id: "home", className: "hero" }, slides.map(([image, caption], index) => /* @__PURE__ */ React.createElement("div", { key: image, className: "hero-art image-" + image + (index === slide ? " current" : ""), "aria-hidden": index !== slide }, /* @__PURE__ */ React.createElement("img", { src: artwork[image + ".webp"], alt: caption }))), /* @__PURE__ */ React.createElement("div", { className: wrap + " hero-inner" }, /* @__PURE__ */ React.createElement("div", { className: "copy" }, /* @__PURE__ */ React.createElement(motion.h1, { initial: { opacity: 0, y: 40 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } }, settings.headline[0], " ", /* @__PURE__ */ React.createElement("span", null, settings.headline[1]), " ", /* @__PURE__ */ React.createElement("span", null, settings.headline[2]))), /* @__PURE__ */ React.createElement("div", { className: "herofoot" }, /* @__PURE__ */ React.createElement("a", { href: "#collection", className: "scroll" }, /* @__PURE__ */ React.createElement(ArrowDown, { size: 15 }), " Scroll to explore"), /* @__PURE__ */ React.createElement("div", { className: "gallery" }, /* @__PURE__ */ React.createElement("span", { "aria-live": playing ? "off" : "polite" }, slides[slide][1]))))), /* @__PURE__ */ React.createElement("section", { id: "collection", className: wrap + " section" }, /* @__PURE__ */ React.createElement("div", { className: "label" }, "The collection"), /* @__PURE__ */ React.createElement("div", { className: "heading" }, /* @__PURE__ */ React.createElement("h2", null, "Choose their ", /* @__PURE__ */ React.createElement("em", null, "recipe.")), /* @__PURE__ */ React.createElement("p", null, settings.collectionIntro)), /* @__PURE__ */ React.createElement("div", { className: "cards" }, recipes.map((p, i) => /* @__PURE__ */ React.createElement(motion.article, { key: p.pet, initial: { opacity: 0, y: 35 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { delay: i * 0.15, duration: 0.7 } }, /* @__PURE__ */ React.createElement("button", { className: "photo", "aria-label": "View " + p.pet + " food details", onClick: () => {
     select(i);
     setMode("recipe");
   } }, /* @__PURE__ */ React.createElement("img", { loading: "lazy", src: artwork[p.pet.toLowerCase() + ".webp"], alt: "Tom & Kitty dry " + p.pet.toLowerCase() + " food tub with bowl and scoop" })), /* @__PURE__ */ React.createElement("div", { className: "cardtop" }, /* @__PURE__ */ React.createElement("h3", null, "Dry ", p.pet, " Food"), /* @__PURE__ */ React.createElement("b", null, "$", p.price)), /* @__PURE__ */ React.createElement("p", null, p.stats[0][1], " protein · ", p.stats[1][1], " fat"), /* @__PURE__ */ React.createElement("div", { className: "product-actions" }, /* @__PURE__ */ React.createElement("button", { className: "lightbtn", "aria-label": "Buy now — Dry " + p.pet + " Food", onClick: () => order(i) }, "Buy now ", /* @__PURE__ */ React.createElement(ShoppingBag, { size: 15 })), /* @__PURE__ */ React.createElement("button", { className: "textbtn", onClick: () => {
